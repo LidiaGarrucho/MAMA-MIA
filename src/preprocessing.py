@@ -185,14 +185,14 @@ def resample_sitk(image_sitk, new_spacing=None, new_size=None,
     if new_size is None:
         # Compute output size
         new_size = [round(original_size[0]*(original_spacing[0] + tol) / new_spacing[0]),
-                    round(original_size[1]*(original_spacing[0] + tol) / new_spacing[1]),
+                    round(original_size[1]*(original_spacing[1] + tol) / new_spacing[1]),
                     round(original_size[2]*(original_spacing[2] + tol) / new_spacing[2])]
 
     if new_spacing is None:
         # Compute output spacing
         tol = 0
         new_spacing = [original_size[0]*(original_spacing[0] + tol)/new_size[0],
-                       original_size[1]*(original_spacing[0] + tol)/new_size[1],
+                       original_size[1]*(original_spacing[1] + tol)/new_size[1],
                        original_size[2]*(original_spacing[2] + tol)/new_size[2]]
 
     # Set and execute the filter
